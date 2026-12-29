@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Gerbang Aplikasi Digital (Application Gateway) SMA Negeri 38 Jakarta — Satu pintu untuk mengakses SiPRIMA 38 dan SIPADU 38 secara mudah, cepat, dan terintegrasi." />
+  <meta name="keywords" content="SMA Negeri 38 Jakarta, SMAN 38 Jakarta, Application Gateway, SiPRIMA 38, SIPADU 38, Portal Sekolah" />
+  <meta name="author" content="SMA Negeri 38 Jakarta" />
+  <meta name="theme-color" content="#7c3aed" />
+  <link rel="icon" type="image/png" href="logo png samping.png">
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:title" content="Application Gateway — SMA Negeri 38 Jakarta" />
+  <meta property="og:description" content="Satu pintu untuk mengakses berbagai sistem informasi dan layanan digital SMA Negeri 38 Jakarta." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon SVG Data URI (Bright Royal Violet & Gold Theme) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237C3AED'/%3E%3Cstop offset='100%25' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 6 L88 22 V52 C88 73 71 89 50 95 C29 89 12 73 12 52 V22 Z' fill='url(%23g)' stroke='%23F59E0B' stroke-width='5'/%3E%3Ctext x='50' y='62' font-family='sans-serif' font-weight='800' font-size='34' fill='%23FFFFFF' text-anchor='middle'%3E38%3C/text%3E%3C/svg%3E" />
+
+  <!-- PWA Manifest Embedded via Data URI -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Application%20Gateway%20SMAN%2038%20Jakarta%22%2C%22short_name%22%3A%22Gateway%2038%22%2C%22description%22%3A%22Gerbang%20Aplikasi%20Digital%20SMA%20Negeri%2038%20Jakarta%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8f5ff%22%2C%22theme_color%22%3A%22%237c3aed%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'36'%2520fill%3D'%2523F8F5FF'%2F%253E%253Cpath%2520d%3D'M96%252028%2520L156%252052%2520V98%2520C156%2520130%2520130%2520155%252096%2520166%2520C62%2520155%252036%2520130%252036%252098%2520V52%2520Z'%2520fill%3D'%25237C3AED'%2520stroke%3D'%2523F59E0B'%2520stroke-width%3D'7'%2F%253E%253Ctext%2520x%3D'96'%2520y%3D'114'%2520font-family%3D'sans-serif'%2520font-weight%3D'800'%2520font-size%3D'56'%2520fill%3D'%2523FFFFFF'%2520text-anchor%3D'middle'%253E38%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+
+  <title>Application Gateway — SMA Negeri 38 Jakarta</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS (BRIGHT MODERN VIOLET, WHITE & WARM GOLD)
+    ===================================================================== */
+    :root {
+      --plum-900: #2e1065;
+      --plum-800: #4c1d95;
+      --violet-700: #6d28d9;
+      --violet-600: #7c3aed;
+      --violet-500: #8b5cf6;
+      --violet-200: #ddd6fe;
+      --violet-100: #ede9fe;
+      --gold-600: #d97706;
+      --gold-500: #f59e0b;
+      --gold-400: #fbbf24;
+      --gold-100: #fef3c7;
+      --text-main: #2e1065;
+      --text-muted: #5b4b7a;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --shadow-soft: 0 18px 45px rgba(109, 40, 217, 0.11), 0 4px 14px rgba(124, 58, 237, 0.06);
+      --shadow-hover: 0 26px 60px rgba(109, 40, 217, 0.18), 0 8px 22px rgba(245, 158, 11, 0.12);
+      --transition: all 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background: #f8f5ff;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.55;
+      position: relative;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       FULL-SCREEN BACKGROUND IMAGE & BRIGHT FROSTED AMBIENT LAYERS
+    ===================================================================== */
+    #bgImage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: -5;
+      pointer-events: none;
+      filter: saturate(1.06) brightness(1.04);
+      transform: scale(1.02);
+    }
+
+    .bg-light-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.86) 0%, rgba(245, 240, 255, 0.62) 42%, transparent 72%),
+        radial-gradient(circle at 86% 20%, rgba(254, 243, 199, 0.72) 0%, rgba(255, 251, 235, 0.45) 40%, transparent 70%),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(243, 232, 255, 0.66) 52%, rgba(255, 251, 235, 0.74) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .ambient-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.48;
+      z-index: -3;
+      pointer-events: none;
+      animation: floatBlob 18s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 440px;
+      height: 440px;
+      top: -120px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.55), rgba(221, 214, 254, 0));
+    }
+
+    .blob-2 {
+      width: 420px;
+      height: 420px;
+      top: 10%;
+      right: -110px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.42), rgba(254, 243, 199, 0));
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      width: 480px;
+      height: 480px;
+      bottom: -160px;
+      left: 32%;
+      background: radial-gradient(circle, rgba(196, 181, 253, 0.52), rgba(255, 255, 255, 0));
+      animation-delay: -10s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, 22px, 0) scale(1.08); }
+    }
+
+    /* =====================================================================
+       INTERACTIVE BACKGROUND CURSOR FX (MOUSE / TRACKPAD)
+    ===================================================================== */
+    .cursor-aurora {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -2;
+      opacity: 0;
+      background: radial-gradient(
+        circle,
+        rgba(124, 58, 237, 0.16) 0%,
+        rgba(245, 158, 11, 0.12) 38%,
+        rgba(255, 255, 255, 0) 72%
+      );
+      filter: blur(22px);
+      will-change: transform, opacity;
+      transition: opacity 0.35s ease;
+    }
+
+    .cursor-aurora.active { opacity: 1; }
+    .cursor-aurora.dimmed { opacity: 0.25; }
+
+    #bgCursorCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .cursor-halo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(124, 58, 237, 0.38);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.22), inset 0 0 10px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      will-change: transform, opacity, width, height;
+      transition: opacity 0.25s ease, width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cursor-halo.active { opacity: 1; }
+    .cursor-halo.dimmed { opacity: 0; }
+    .cursor-halo.clicking {
+      width: 26px;
+      height: 26px;
+      border-color: rgba(245, 158, 11, 0.78);
+    }
+
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet-600), var(--gold-500));
+      box-shadow: 0 0 10px rgba(124, 58, 237, 0.45);
+      pointer-events: none;
+      z-index: 41;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.2s ease;
+    }
+
+    .cursor-dot.active { opacity: 0.9; }
+    .cursor-dot.dimmed { opacity: 0; }
+
+    /* =====================================================================
+       LOADING SCREEN (EFEK PERSEN 0% - 100% + LOGO SPIN 360°)
+    ===================================================================== */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 22% 20%, rgba(237, 233, 254, 0.96) 0%, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(254, 243, 199, 0.88) 0%, transparent 55%),
+        linear-gradient(145deg, #ffffff 0%, #f5f0ff 52%, #fffbeb 100%);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    #loading-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-emblem-wrap {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .loader-progress-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      filter: drop-shadow(0 8px 18px rgba(124, 58, 237, 0.16));
+    }
+
+    .loader-progress-track {
+      fill: rgba(255, 255, 255, 0.78);
+      stroke: rgba(124, 58, 237, 0.14);
+      stroke-width: 5;
+    }
+
+    .loader-progress-arc {
+      fill: none;
+      stroke: url(#loaderRingGrad);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 395.84;
+      stroke-dashoffset: 395.84;
+      transition: stroke-dashoffset 0.08s linear;
+    }
+
+    .loader-logo-spin {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 26px rgba(109, 40, 217, 0.14);
+      padding: 10px;
+      animation: spinLogo360 3.2s linear infinite;
+    }
+
+    .loader-logo-spin img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    @keyframes spinLogo360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(1.12rem, 3vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--plum-900);
+    }
+
+    .loader-subtitle {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--violet-600);
+      margin-top: 4px;
+    }
+
+    .loader-progress-wrap {
+      width: min(300px, 84vw);
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .loader-percent {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--violet-700) 0%, var(--violet-500) 55%, var(--gold-500) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .loader-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.12);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1px 3px rgba(46, 16, 101, 0.08);
+    }
+
+    .loader-bar-fill {
+      position: relative;
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--violet-600), #9333ea, var(--gold-500));
+      overflow: hidden;
+      transition: width 0.08s linear;
+    }
+
+    .loader-bar-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: translateX(-100%);
+      animation: shimmerBar 1.4s ease-in-out infinite;
+    }
+
+    @keyframes shimmerBar {
+      100% { transform: translateX(100%); }
+    }
+
+    .loader-status {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       MAIN SHELL & REVEAL ANIMATIONS
+    ===================================================================== */
+    #app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-header.reveal {
+      transform: translate3d(0, -16px, 0);
+    }
+
+    body.app-ready .reveal {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+    .delay-4 { transition-delay: 0.32s; }
+
+    /* =====================================================================
+       FLOATING ORGANIC CAPSULE HEADER
+    ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 18px 24px 10px;
+      transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-header.scrolled {
+      padding: 10px 24px 6px;
+    }
+
+    .header-capsule {
+      position: relative;
+      max-width: 1040px;
+      margin: 0 auto;
+      border-radius: 9999px;
+      padding: 11px 22px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      box-shadow: 0 14px 36px rgba(109, 40, 217, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: var(--transition);
+    }
+
+    .header-capsule::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(120deg, rgba(124, 58, 237, 0.42), rgba(255, 255, 255, 0.9), rgba(245, 158, 11, 0.48), rgba(124, 58, 237, 0.42));
+      background-size: 240% 240%;
+      animation: capsuleBorderFlow 7s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .site-header.scrolled .header-capsule {
+      background: rgba(255, 255, 255, 0.90);
+      box-shadow: 0 16px 38px rgba(109, 40, 217, 0.14);
+      padding: 9px 20px;
+    }
+
+    @keyframes capsuleBorderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff, #f5f0ff);
+      border: 1.5px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      flex-shrink: 0;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .brand-group:hover .brand-logo {
+      transform: rotate(12deg) scale(1.06);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--plum-900);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--violet-600);
+      margin-top: 2px;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .online-pill,
+    .preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(124, 58, 237, 0.16);
+      color: var(--plum-800);
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.06);
+    }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: pulseOnline 2s infinite;
+    }
+
+    @keyframes pulseOnline {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .preview-pill {
+      background: rgba(254, 243, 199, 0.85);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #92400e;
+    }
+
+    .preview-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-500);
+    }
+
+    /* =====================================================================
+       HERO SECTION
+    ===================================================================== */
+    .hero-section {
+      padding: 26px 0 22px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(124, 58, 237, 0.22);
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.08);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--violet-700);
+      margin-bottom: 16px;
+    }
+
+    .hero-eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet-600), var(--gold-500));
+    }
+
+    .hero-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--plum-900);
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      display: block;
+      margin-top: 4px;
+      background: linear-gradient(135deg, var(--violet-700) 0%, #9333ea 52%, var(--gold-500) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.92rem, 1.6vw, 1.05rem);
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* =====================================================================
+       APPLICATION CARDS (BRIGHT FROSTED GLASSMORPHISM)
+    ===================================================================== */
+    .apps-section {
+      padding: 12px 0 32px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    .app-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 28px 28px;
+      border-radius: 28px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .app-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.16), transparent 58%);
+      pointer-events: none;
+    }
+
+    .app-card.card-sipadu::before {
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.16), transparent 58%);
+    }
+
+    .app-card:hover {
+      transform: translateY(-7px);
+      background: var(--glass-bg-strong);
+      border-color: rgba(124, 58, 237, 0.34);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .app-card:active {
+      transform: translateY(-2px) scale(0.985);
+    }
+
+    .app-card-top {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .app-icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.95), rgba(253, 230, 138, 0.65));
+      border: 1.5px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold-600);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.18);
+      transition: var(--transition);
+    }
+
+    .app-card.card-sipadu .app-icon-box {
+      background: linear-gradient(135deg, rgba(237, 233, 254, 0.98), rgba(221, 214, 254, 0.72));
+      border-color: rgba(124, 58, 237, 0.32);
+      color: var(--violet-700);
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.16);
+    }
+
+    .app-card:hover .app-icon-box {
+      transform: scale(1.07) rotate(-3deg);
+    }
+
+    .app-icon-box svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(236, 253, 245, 0.92);
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .status-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .status-badge.maintenance {
+      background: rgba(254, 243, 199, 0.92);
+      color: #b45309;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .status-badge.maintenance .dot {
+      background: #f59e0b;
+    }
+
+    .app-title {
+      position: relative;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--plum-900);
+      margin-bottom: 8px;
+    }
+
+    .app-desc {
+      position: relative;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .app-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .app-btn svg {
+      width: 17px;
+      height: 17px;
+      transition: transform 0.3s ease;
+    }
+
+    .app-btn:hover svg {
+      transform: translate(3px, -2px);
+    }
+
+    .app-btn.btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 52%, #d97706 100%);
+      color: #2e1065;
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.30);
+    }
+
+    .app-btn.btn-gold:hover {
+      box-shadow: 0 16px 32px rgba(245, 158, 11, 0.42);
+      filter: brightness(1.04);
+    }
+
+    .app-btn.btn-violet {
+      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 52%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.30);
+    }
+
+    .app-btn.btn-violet:hover {
+      box-shadow: 0 16px 32px rgba(124, 58, 237, 0.42);
+      filter: brightness(1.06);
+    }
+
+    .app-btn.maintenance {
+      background: rgba(226, 232, 240, 0.85);
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 24px;
+      border-radius: 24px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       FLOATING ORGANIC CAPSULE FOOTER
+    ===================================================================== */
+    .site-footer {
+      padding: 12px 24px 24px;
+      margin-top: auto;
+    }
+
+    .footer-capsule {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 12px 30px rgba(109, 40, 217, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: var(--transition);
+    }
+
+    .footer-capsule::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(120deg, rgba(245, 158, 11, 0.42), rgba(255, 255, 255, 0.92), rgba(124, 58, 237, 0.42));
+      background-size: 220% 220%;
+      animation: capsuleBorderFlow 8s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .footer-capsule:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 16px 34px rgba(109, 40, 217, 0.13);
+    }
+
+    .footer-copy {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--plum-900);
+    }
+
+    .footer-sub {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Sembunyikan navigasi bawah mobile di layar desktop */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* =====================================================================
+       TOAST NOTIFICATION & SMOOTH RETURN TRANSITION
+    ===================================================================== */
+    #return-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 42%,
+        rgba(255, 255, 255, 0.86) 0%,
+        rgba(245, 240, 255, 0.78) 55%,
+        rgba(255, 251, 235, 0.72) 100%
+      );
+      will-change: opacity;
+      transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #return-veil.visible {
+      opacity: 0.72;
+      transition: none;
+    }
+
+    #app-shell.gateway-return-prep {
+      opacity: 0.86;
+      transform: translate3d(0, 12px, 0) scale(0.992);
+      will-change: transform, opacity;
+      transition: none;
+    }
+
+    #app-shell.gateway-return-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      will-change: transform, opacity;
+      transition:
+        opacity 0.54s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .app-card.card-return-glow {
+      animation: cardReturnPulse 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cardReturnPulse {
+      0% {
+        transform: translate3d(0, 4px, 0) scale(0.988);
+        box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.28), var(--shadow-soft);
+      }
+      45% {
+        transform: translate3d(0, -3px, 0) scale(1.01);
+        box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.14), var(--shadow-hover);
+      }
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        box-shadow: 0 0 0 0 rgba(124, 58, 237, 0), var(--shadow-soft);
+      }
+    }
+
+    #toast-container {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(124, 58, 237, 0.22);
+      box-shadow: 0 14px 34px rgba(109, 40, 217, 0.15);
+      color: var(--plum-900);
+      font-size: 0.86rem;
+      font-weight: 600;
+      pointer-events: auto;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE-FIRST AUTOMATIC GADGET MODE — NO SCROLL)
+    ===================================================================== */
+    @media (max-width: 768px) {
+      html, body {
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      #app-shell {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        justify-content: space-between;
+        padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+      }
+
+      main {
+        flex: 1;
+        min-height: 0;
+        justify-content: space-evenly;
+      }
+
+      .container {
+        padding: 0 14px;
+      }
+
+      .site-header {
+        position: relative;
+        padding: clamp(6px, 1.2vh, 10px) 12px clamp(3px, 0.6vh, 6px);
+      }
+
+      .site-header.scrolled {
+        padding: clamp(6px, 1.2vh, 10px) 12px clamp(3px, 0.6vh, 6px);
+      }
+
+      .header-capsule {
+        border-radius: 22px;
+        padding: 7px 12px;
+      }
+
+      .brand-group {
+        gap: 10px;
+      }
+
+      .brand-logo {
+        width: 36px;
+        height: 36px;
+        padding: 4px;
+      }
+
+      .brand-name {
+        font-size: clamp(0.78rem, 3.5vw, 0.90rem);
+      }
+
+      .brand-sub {
+        font-size: 0.56rem;
+        letter-spacing: 0.14em;
+        margin-top: 1px;
+      }
+
+      .online-label {
+        display: none;
+      }
+
+      .online-pill {
+        padding: 6px;
+      }
+
+      .preview-pill {
+        display: none;
+      }
+
+      .hero-section {
+        padding: clamp(2px, 0.7vh, 8px) 0 clamp(4px, 0.9vh, 10px);
+      }
+
+      .hero-eyebrow {
+        padding: 4px 12px;
+        font-size: 0.64rem;
+        letter-spacing: 0.16em;
+        margin-bottom: clamp(4px, 0.8vh, 8px);
+      }
+
+      .hero-title {
+        font-size: clamp(1.12rem, 5.1vw, 1.48rem);
+        line-height: 1.16;
+        margin-bottom: clamp(4px, 0.8vh, 8px);
+      }
+
+      .hero-title span {
+        margin-top: 2px;
+      }
+
+      .hero-desc {
+        font-size: clamp(0.72rem, 3.1vw, 0.82rem);
+        line-height: 1.38;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .apps-section {
+        padding: clamp(2px, 0.6vh, 6px) 0;
+      }
+
+      .apps-grid {
+        grid-template-columns: 1fr;
+        gap: clamp(8px, 1.4vh, 12px);
+      }
+
+      .app-card {
+        padding: clamp(11px, 1.7vh, 16px) 15px;
+        border-radius: 20px;
+      }
+
+      .app-card-top {
+        align-items: center;
+        margin-bottom: clamp(6px, 1vh, 10px);
+      }
+
+      .app-icon-box {
+        width: clamp(38px, 5.2vh, 44px);
+        height: clamp(38px, 5.2vh, 44px);
+        border-radius: 13px;
+      }
+
+      .app-icon-box svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .status-badge {
+        padding: 4px 9px;
+        font-size: 0.66rem;
+      }
+
+      .app-title {
+        font-size: clamp(0.98rem, 4.2vw, 1.14rem);
+        margin-bottom: 3px;
+      }
+
+      .app-desc {
+        font-size: clamp(0.72rem, 3vw, 0.80rem);
+        line-height: 1.34;
+        margin-bottom: clamp(8px, 1.2vh, 12px);
+        flex: 0;
+      }
+
+      .app-btn {
+        min-height: clamp(38px, 5.2vh, 44px);
+        padding: 8px 14px;
+        border-radius: 13px;
+        font-size: 0.76rem;
+        gap: 7px;
+      }
+
+      .app-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .site-footer {
+        margin-top: 0;
+        padding: clamp(3px, 0.7vh, 7px) 12px clamp(4px, 0.8vh, 8px);
+      }
+
+      .footer-capsule {
+        border-radius: 18px;
+        padding: 7px 14px;
+      }
+
+      .footer-copy {
+        font-size: 0.70rem;
+      }
+
+      .footer-sub {
+        font-size: 0.61rem;
+        margin-top: 1px;
+      }
+
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        z-index: 200;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        padding: 5px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.90);
+        backdrop-filter: blur(22px) saturate(185%);
+        -webkit-backdrop-filter: blur(22px) saturate(185%);
+        border: 1.5px solid rgba(255, 255, 255, 0.96);
+        box-shadow: 0 12px 30px rgba(109, 40, 217, 0.16);
+      }
+
+      .mnav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-height: 44px;
+        padding: 4px 2px;
+        border-radius: 14px;
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        transition: var(--transition);
+      }
+
+      .mnav-item svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .mnav-item.active,
+      .mnav-item:active {
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(245, 158, 11, 0.12));
+        color: var(--violet-700);
+      }
+
+      #toast-container {
+        top: 62px;
+        left: 12px;
+        right: 12px;
+      }
+    }
+
+    /* Pengaman otomatis jika HP diputar lanskap atau layar sangat pendek */
+    @media (max-width: 768px) and (max-height: 550px) {
+      html, body {
+        height: auto;
+        max-height: none;
+        overflow-y: auto;
+      }
+
+      #app-shell {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand-name {
+        font-size: 0.76rem;
+      }
+
+      .brand-sub {
+        font-size: 0.54rem;
+        letter-spacing: 0.12em;
+      }
+
+      .app-btn {
+        font-size: 0.74rem;
+        padding: 8px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .site-header.reveal,
+      #app-shell.gateway-return-prep,
+      #app-shell.gateway-return-active,
+      #return-veil {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      #return-veil {
+        opacity: 0;
+      }
+      .loader-logo-spin,
+      .loader-bar-fill::after,
+      .online-dot,
+      .header-capsule::before,
+      .footer-capsule::before,
+      .app-card.card-return-glow {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- FULL-SCREEN BACKGROUND IMAGE (img.src) + BRIGHT FROSTED OVERLAY -->
+  <img id="bgImage" src="bg website.JPG" alt="" aria-hidden="true" />
+  <div class="bg-light-overlay" aria-hidden="true"></div>
+
+  <!-- SOFT AMBIENT PASTEL BLOBS -->
+  <div class="ambient-blob blob-1" aria-hidden="true"></div>
+  <div class="ambient-blob blob-2" aria-hidden="true"></div>
+  <div class="ambient-blob blob-3" aria-hidden="true"></div>
+
+  <!-- INTERACTIVE BACKGROUND CURSOR FX LAYERS (MOUSE / TRACKPAD) -->
+  <div class="cursor-aurora" id="cursorAurora" aria-hidden="true"></div>
+  <canvas id="bgCursorCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- SMOOTH RETURN TRANSITION VEIL -->
+  <div id="return-veil" aria-hidden="true"></div>
+
+  <!-- LOADING SCREEN (EFEK PERSEN 0% - 100% + LOGO SPIN) -->
+  <div id="loading-screen" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-live="polite" aria-label="Memuat Application Gateway SMA Negeri 38 Jakarta">
+    <div class="loader-emblem-wrap">
+      <svg class="loader-progress-svg" viewBox="0 0 136 136" aria-hidden="true">
+        <defs>
+          <linearGradient id="loaderRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7C3AED" />
+            <stop offset="55%" stop-color="#9333EA" />
+            <stop offset="100%" stop-color="#F59E0B" />
+          </linearGradient>
+        </defs>
+        <circle class="loader-progress-track" cx="68" cy="68" r="63" />
+        <circle class="loader-progress-arc" id="loaderProgressArc" cx="68" cy="68" r="63" />
+      </svg>
+      <div class="loader-logo-spin">
+        <!-- Logo Loading Page (img.src): sesuaikan path file lokal di sini atau pada LOADING_LOGO_IMAGE_SRC di JavaScript -->
+        <img id="loaderLogoImg" src="logo png samping.png" alt="Logo SMA Negeri 38 Jakarta" />
+      </div>
+    </div>
+    <div class="loader-title">SMA NEGERI 38 JAKARTA</div>
+    <div class="loader-subtitle">APPLICATION GATEWAY</div>
+    <div class="loader-progress-wrap">
+      <div class="loader-percent" id="loaderPercent">0%</div>
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loaderBarFill"></div>
+      </div>
+      <div class="loader-status" id="loaderStatus">Memuat Sistem, Mohon Tunggu...</div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script type="module">
+    /* =====================================================================
+       1. KONFIGURASI SAKLAR MODE, FILE GAMBAR LOKAL & FIREBASE
+    ===================================================================== */
+    const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
+
+    const DEFAULT_LOCAL_LOGO = "logo png samping.png";
+    const LOADING_LOGO_IMAGE_SRC = "logo png samping.png"; // Ganti dengan path file logo lokal untuk Loading Page
+    const LOGO_IMAGE_SRC = "logo png samping.png"; // Ganti dengan path file logo lokal untuk Header
+    const BACKGROUND_IMAGE_SRC = "bg website.JPG"; // Ganti dengan path file background lokal Anda
+
+    // PASTE FIREBASE CONFIG ANDA DI SINI
+    const firebaseConfig = {
+    apiKey: "AIzaSyAQv5eMHeMx7bdYYbqzf21jWU1qppgZwSY",
+    authDomain: "gatewayy-38.firebaseapp.com",
+    projectId: "gatewayy-38",
+    storageBucket: "gatewayy-38.firebasestorage.app",
+    messagingSenderId: "441204990798",
+    appId: "1:441204990798:web:9b5b6332f4420087da341f"
+    };
+
+    /* =====================================================================
+       2. FALLBACK ASSETS (Hanya aktif jika file lokal belum tersedia)
+    ===================================================================== */
+    const FALLBACK_LOGO_DATA_URI =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+          <defs>
+            <linearGradient id="sg" x1="14" y1="10" x2="106" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7C3AED"/>
+              <stop offset="100%" stop-color="#4F46E5"/>
+            </linearGradient>
+            <linearGradient id="gg" x1="16" y1="12" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
+          <path d="M60 8L104 24V58C104 84 85 103 60 112C35 103 16 84 16 58V24L60 8Z" fill="url(#sg)" stroke="url(#gg)" stroke-width="5"/>
+          <path d="M60 18L94 31V57C94 78 79 93 60 101C41 93 26 78 26 57V31L60 18Z" stroke="rgba(255,255,255,0.45)" stroke-width="1.6"/>
+          <path d="M60 27L63 35L71 35L64.5 40L67 48L60 43L53 48L55.5 40L49 35L57 35L60 27Z" fill="#FDE68A"/>
+          <text x="60" y="77" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="31" letter-spacing="-1">38</text>
+          <path d="M39 85Q60 92 81 85" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      `);
+
+    const FALLBACK_BG_REMOTE_URL =
+      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=2000&q=85";
+
+    const FALLBACK_BG_OFFLINE_SVG =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="50%" stop-color="#F3E8FF"/>
+              <stop offset="100%" stop-color="#FFFBEB"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg)"/>
+          <circle cx="280" cy="220" r="320" fill="#DDD6FE" opacity="0.55"/>
+          <circle cx="1320" cy="240" r="340" fill="#FDE68A" opacity="0.45"/>
+          <circle cx="820" cy="780" r="360" fill="#BFDBFE" opacity="0.4"/>
+        </svg>
+      `);
+
+    const ICONS = {
+      inventory: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`,
+      admin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+      globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+      external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+      home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`
+    };
+
+    /* =====================================================================
+       3. DEFAULT SETTINGS & HELPERS
+    ===================================================================== */
+    const DEFAULT_SETTINGS = {
+      schoolName: "SMA NEGERI 38 JAKARTA",
+      subtitle: "APPLICATION GATEWAY",
+      eyebrow: "SELAMAT DATANG",
+      heroLine1: "GERBANG APLIKASI DIGITAL",
+      heroLine2: "SMA NEGERI 38 JAKARTA",
+      heroDesc: "Satu pintu untuk mengakses berbagai sistem informasi dan layanan digital SMA Negeri 38 Jakarta secara mudah, cepat, dan terintegrasi.",
+      footerLine1: "© 2027 SMA Negeri 38 Jakarta",
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeUrl(url) {
+      try {
+        const trimmed = String(url ?? "").trim();
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          return parsed.href;
+        }
+        return "";
+      } catch {
+        return "";
+      }
+    }
+
+    function bindLogoImage(imgEl, customSrc = LOGO_IMAGE_SRC) {
+      if (!imgEl) return;
+      const htmlAttrSrc = (imgEl.getAttribute("src") || "").trim();
+      const resolvedSrc =
+        htmlAttrSrc && htmlAttrSrc !== DEFAULT_LOCAL_LOGO && customSrc === DEFAULT_LOCAL_LOGO
+          ? htmlAttrSrc
+          : customSrc;
+
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = FALLBACK_LOGO_DATA_URI;
+      };
+      imgEl.src = resolvedSrc;
+    }
+
+    function bindBackgroundImage(imgEl) {
+      if (!imgEl) return;
+      let fallbackStage = 0;
+      imgEl.onerror = () => {
+        if (fallbackStage === 0) {
+          fallbackStage = 1;
+          imgEl.src = FALLBACK_BG_REMOTE_URL;
+        } else {
+          imgEl.onerror = null;
+          imgEl.src = FALLBACK_BG_OFFLINE_SVG;
+        }
+      };
+      imgEl.src = BACKGROUND_IMAGE_SRC;
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateX(16px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
+    }
+
+    /* =====================================================================
+       4. STATE & DUAL-MODE DATA LAYER (AUTO-CREATE FIRESTORE TANPA INPUT MANUAL)
+    ===================================================================== */
+    const OFFICIAL_APPLICATIONS = [
+      {
+        id: "siprima-38",
+        name: "SiPRIMA 38",
+        url: "https://siprima-38-2.vercel.app",
+        description: "Sistem Pengambilan Barang dan Inventarisasi Mandiri.",
+        buttonLabel: "BUKA APLIKASI SiPRIMA",
+        icon: "inventory",
+        status: "active",
+        order: 1
+      },
+      {
+        id: "sipadu-38",
+        name: "SIPADU 38",
+        url: "https://sipadu-38.vercel.app",
+        description: "Sistem Informasi Persuratan, Arsip, dan Data Umum.",
+        buttonLabel: "BUKA APLIKASI SIPADU",
+        icon: "admin",
+        status: "active",
+        order: 2
+      }
+    ];
+
+    const state = {
+      settings: { ...DEFAULT_SETTINGS },
+      applications: []
+    };
+
+    let fb = null;
+    const existingAppIds = new Set();
+
+    function getOfficialApp(appId) {
+      return OFFICIAL_APPLICATIONS.find((item) => item.id === appId) || null;
+    }
+
+    function buildApplicationDocPayload(app, clickCountValue) {
+      const official = getOfficialApp(app.id);
+      const source = official || app;
+      // Gunakan URL kanonik tanpa trailing slash agar cocok persis dengan Firestore Security Rules
+      const canonicalUrl = official
+        ? official.url
+        : String(source.url || "").trim().replace(/\/+$/, "");
+
+      return {
+        name: String(source.name || "").slice(0, 100),
+        url: canonicalUrl,
+        order: Number.isInteger(source.order) ? Math.min(Math.max(source.order, 1), 10) : 1,
+        status: source.status === "maintenance" ? "maintenance" : "active",
+        description: String(source.description || "").slice(0, 300),
+        buttonLabel: String(source.buttonLabel || "BUKA APLIKASI").slice(0, 60),
+        icon: String(source.icon || "globe").slice(0, 60),
+        clickCount: clickCountValue,
+        updatedAt: fb.fsMod.serverTimestamp()
+      };
+    }
+
+    function mergeWithOfficialApps(docs) {
+      const mergedMap = new Map(
+        OFFICIAL_APPLICATIONS.map((item) => [item.id, { ...item }])
+      );
+
+      for (const docSnap of docs) {
+        const data = docSnap.data() || {};
+        const base = mergedMap.get(docSnap.id) || {};
+        mergedMap.set(docSnap.id, { ...base, ...data, id: docSnap.id });
+      }
+
+      return Array.from(mergedMap.values()).sort(
+        (a, b) => (Number(a.order) || 99) - (Number(b.order) || 99)
+      );
+    }
+
+    async function initDataLayer() {
+      if (IS_PREVIEW) {
+        state.applications = OFFICIAL_APPLICATIONS.map((item) => ({ ...item }));
+        return;
+      }
+
+      // Production Mode: Pure Firebase Firestore (Zero localStorage)
+      // Otomatis menampilkan & membuat dokumen applications resmi jika database masih kosong
+      try {
+        const [appMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+        ]);
+        const app = appMod.initializeApp(firebaseConfig);
+        const db = fsMod.getFirestore(app);
+        fb = { db, fsMod };
+
+        try {
+          const settingsSnap = await fsMod.getDoc(fsMod.doc(db, "settings", "gateway_config"));
+          if (settingsSnap.exists()) {
+            state.settings = { ...DEFAULT_SETTINGS, ...settingsSnap.data() };
+          }
+        } catch (err) {
+          console.warn("Konfigurasi portal default digunakan:", err);
+        }
+
+        let docs = [];
+        let readSucceeded = false;
+        try {
+          const q = fsMod.query(fsMod.collection(db, "applications"), fsMod.orderBy("order", "asc"));
+          const snap = await fsMod.getDocs(q);
+          docs = snap.docs;
+          readSucceeded = true;
+        } catch {
+          try {
+            const snap = await fsMod.getDocs(fsMod.collection(db, "applications"));
+            docs = snap.docs;
+            readSucceeded = true;
+          } catch (readErr) {
+            console.warn("Gagal membaca koleksi applications:", readErr);
+          }
+        }
+
+        existingAppIds.clear();
+        docs.forEach((d) => existingAppIds.add(d.id));
+        state.applications = mergeWithOfficialApps(docs);
+
+        // Otomatis buat dokumen applications resmi yang belum ada (clickCount awal = 0 bertipe integer)
+        // Dijalankan secara non-blocking agar loading halaman tetap cepat
+        if (readSucceeded) {
+          for (const official of OFFICIAL_APPLICATIONS) {
+            if (!existingAppIds.has(official.id)) {
+              const appRef = fsMod.doc(db, "applications", official.id);
+              const initPayload = buildApplicationDocPayload(official, 0);
+              fsMod.setDoc(appRef, initPayload, { merge: true })
+                .then(() => {
+                  existingAppIds.add(official.id);
+                })
+                .catch(() => {
+                  // Aman diabaikan jika perangkat lain membuat dokumen di saat bersamaan
+                });
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Gagal terhubung ke Firebase:", err);
+        state.applications = OFFICIAL_APPLICATIONS.map((item) => ({ ...item }));
+        showToast("Gagal terhubung ke server Firebase.");
+      }
+    }
+
+    function registerInlineServiceWorker() {
+      try {
+        if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+          const swCode = `
+            self.addEventListener('install', () => self.skipWaiting());
+            self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', (e) => {
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          const blob = new Blob([swCode], { type: "application/javascript" });
+          navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+        }
+      } catch {}
+    }
+
+    /* =====================================================================
+       5. ACTIONS (Open App in New Tab + Auto-Create & Increment Firestore)
+    ===================================================================== */
+    let lastOpenedAppId = null;
+    let awaitingReturn = false;
+
+    function recordApplicationClick(app) {
+      if (IS_PREVIEW || !fb) return;
+
+      const { db, fsMod } = fb;
+      const appRef = fsMod.doc(db, "applications", app.id);
+      const isOfficial = Boolean(getOfficialApp(app.id));
+      const baseClickPayload = {
+        clickCount: fsMod.increment(1),
+        updatedAt: fsMod.serverTimestamp()
+      };
+      const payload = isOfficial && !existingAppIds.has(app.id)
+        ? buildApplicationDocPayload(app, fsMod.increment(1))
+        : baseClickPayload;
+
+      // 1. Otomatis buat dokumen applications (jika belum ada) & tambah clickCount (+1 bertipe integer)
+      fsMod.setDoc(appRef, payload, { merge: true })
+        .then(() => {
+          existingAppIds.add(app.id);
+        })
+        .catch(() => {
+          // Fallback bila metadata dokumen sudah diubah Admin di Console
+          if (payload !== baseClickPayload) {
+            fsMod.setDoc(appRef, baseClickPayload, { merge: true })
+              .then(() => existingAppIds.add(app.id))
+              .catch((err) => console.warn("Gagal mencatat clickCount:", err));
+          } else {
+            console.warn("Gagal mencatat clickCount untuk:", app.id);
+          }
+        });
+
+      // 2. Otomatis buat koleksi & dokumen baru di access_logs
+      if (isOfficial) {
+        fsMod.addDoc(fsMod.collection(db, "access_logs"), {
+          appId: app.id,
+          appName: String(app.name || app.id).slice(0, 100),
+          timestamp: fsMod.serverTimestamp()
+        }).catch((err) => console.warn("Gagal mencatat access_logs:", err));
+      }
+    }
+
+    function handleOpenApp(appId) {
+      const app = state.applications.find((a) => a.id === appId);
+      if (!app) return;
+
+      if (app.status !== "active") {
+        showToast(`${app.name} sedang dalam pemeliharaan sistem.`);
+        return;
+      }
+
+      const safeUrl = sanitizeUrl(app.url);
+      if (!safeUrl) {
+        showToast("Tautan aplikasi tidak valid.");
+        return;
+      }
+
+      lastOpenedAppId = app.id;
+      awaitingReturn = true;
+
+      window.open(safeUrl, "_blank", "noopener,noreferrer");
+      showToast(`Membuka ${app.name} di tab baru...`);
+
+      recordApplicationClick(app);
+    }
+
+    /* =====================================================================
+       6. UI RENDERER
+    ===================================================================== */
+    function renderApp() {
+      const s = state.settings;
+      const apps = state.applications;
+      const shell = document.getElementById("app-shell");
+
+      const cardsHtml = apps.length
+        ? apps.map((app, idx) => {
+            const isActive = app.status !== "maintenance";
+            const isSecond = idx % 2 === 1;
+            const iconSvg = ICONS[app.icon] || ICONS.globe;
+            const safeUrl = sanitizeUrl(app.url) || "#";
+            const btnStyle = !isActive ? "maintenance" : (isSecond ? "btn-violet" : "btn-gold");
+            return `
+              <article class="app-card ${isSecond ? "card-sipadu" : ""} reveal delay-${Math.min(idx + 2, 4)}" data-app-card="${escapeHtml(app.id)}">
+                <div class="app-card-top">
+                  <div class="app-icon-box" aria-hidden="true">${iconSvg}</div>
+                  <span class="status-badge ${isActive ? "" : "maintenance"}">
+                    <span class="dot"></span>${isActive ? "Aktif" : "Pemeliharaan"}
+                  </span>
+                </div>
+                <h2 class="app-title">${escapeHtml(app.name)}</h2>
+                <p class="app-desc">${escapeHtml(app.description)}</p>
+                <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer"
+                   class="app-btn ${btnStyle}" data-open-app="${escapeHtml(app.id)}">
+                  <span>${escapeHtml(app.buttonLabel || "BUKA APLIKASI")}</span>
+                  ${ICONS.external}
+                </a>
+              </article>
+            `;
+          }).join("")
+        : `
+          <div class="empty-state reveal delay-2">
+            <p style="font-weight:700;color:var(--plum-900);margin-bottom:6px;">Belum ada aplikasi terdaftar</p>
+            <p style="font-size:0.88rem;">Daftar aplikasi akan tampil secara otomatis setelah tersedia di server.</p>
+          </div>
+        `;
+
+      const siprimaApp = apps[0];
+      const sipaduApp = apps[1];
+
+      shell.innerHTML = `
+        <header class="site-header reveal" id="siteHeader">
+          <div class="header-capsule">
+            <div class="header-inner">
+              <div class="brand-group">
+                <div class="brand-logo">
+                  <img id="headerLogoImg" src="logo png samping.png" alt="Logo SMA Negeri 38 Jakarta" />
+                </div>
+                <div class="brand-text">
+                  <div class="brand-name">${escapeHtml(s.schoolName)}</div>
+                  <div class="brand-sub">${escapeHtml(s.subtitle)}</div>
+                </div>
+              </div>
+              <div class="header-badges">
+                <span class="online-pill" title="Sistem Gateway Aktif">
+                  <span class="online-dot"></span>
+                  <span class="online-label">Sistem Online</span>
+                </span>
+                ${IS_PREVIEW ? `<span class="preview-pill"><span class="preview-dot"></span>Preview</span>` : ""}
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main>
+          <section class="hero-section reveal delay-1" aria-label="Sambutan Gerbang Aplikasi">
+            <div class="container">
+              <div class="hero-inner">
+                <div class="hero-eyebrow"><span class="dot"></span>${escapeHtml(s.eyebrow)}</div>
+                <h1 class="hero-title">
+                  ${escapeHtml(s.heroLine1)}
+                  <span>${escapeHtml(s.heroLine2)}</span>
+                </h1>
+                <p class="hero-desc">${escapeHtml(s.heroDesc)}</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="apps-section" aria-label="Daftar Aplikasi Terintegrasi">
+            <div class="container">
+              <div class="apps-grid">
+                ${cardsHtml}
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer reveal delay-4">
+          <div class="footer-capsule">
+            <div class="footer-copy">${escapeHtml(s.footerLine1)}</div>
+            <div class="footer-sub">${escapeHtml(s.footerLine2)}</div>
+          </div>
+        </footer>
+
+        <!-- Floating Light-Glass Bottom Nav Bar (Otomatis aktif di layar HP/Tablet <= 768px) -->
+        <nav class="mobile-bottom-nav" aria-label="Navigasi Cepat Mobile">
+          <button type="button" class="mnav-item active" id="mnav-home">
+            ${ICONS.home}<span>Beranda</span>
+          </button>
+          ${siprimaApp ? `
+            <a href="${escapeHtml(sanitizeUrl(siprimaApp.url) || "#")}" target="_blank" rel="noopener noreferrer"
+               class="mnav-item" data-open-app="${escapeHtml(siprimaApp.id)}">
+              ${ICONS.inventory}<span>SiPRIMA 38</span>
+            </a>
+          ` : ""}
+          ${sipaduApp ? `
+            <a href="${escapeHtml(sanitizeUrl(sipaduApp.url) || "#")}" target="_blank" rel="noopener noreferrer"
+               class="mnav-item" data-open-app="${escapeHtml(sipaduApp.id)}">
+              ${ICONS.admin}<span>SIPADU 38</span>
+            </a>
+          ` : ""}
+        </nav>
+      `;
+
+      // Bind local logo img.src + fallback on Header
+      bindLogoImage(document.getElementById("headerLogoImg"));
+
+      // Bind interactive events
+      document.getElementById("mnav-home")?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.querySelectorAll("[data-open-app]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          handleOpenApp(el.dataset.openApp);
+        });
+      });
+    }
+
+    /* =====================================================================
+       7. SMOOTH RETURN TRANSITION, SCROLL HEADER & INTERACTIVE CURSOR FX
+    ===================================================================== */
+    function initSmoothReturnTransition() {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let isReturning = false;
+      let hiddenAt = 0;
+
+      const triggerSmoothReturn = () => {
+        if (isReturning || !document.body.classList.contains("app-ready")) return;
+        const shell = document.getElementById("app-shell");
+        const veil = document.getElementById("return-veil");
+        if (!shell) return;
+
+        isReturning = true;
+
+        // Bersihkan fokus tertinggal agar tombol tidak tampak kaku saat kembali
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+
+        if (prefersReducedMotion) {
+          isReturning = false;
+          awaitingReturn = false;
+          return;
+        }
+
+        // Persiapan frame awal (GPU-composited transform & opacity saja)
+        shell.classList.remove("gateway-return-active");
+        shell.classList.add("gateway-return-prep");
+        if (veil) veil.classList.add("visible");
+
+        // Double rAF menjamin browser merender posisi awal tanpa patah-patah
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            shell.classList.remove("gateway-return-prep");
+            shell.classList.add("gateway-return-active");
+            if (veil) veil.classList.remove("visible");
+
+            // Sorot lembut kartu aplikasi yang baru saja dikunjungi
+            if (lastOpenedAppId) {
+              const card = document.querySelector(`[data-app-card="${CSS.escape(lastOpenedAppId)}"]`);
+              if (card) {
+                card.classList.remove("card-return-glow");
+                void card.offsetWidth;
+                card.classList.add("card-return-glow");
+                setTimeout(() => card.classList.remove("card-return-glow"), 900);
+              }
+            }
+
+            setTimeout(() => {
+              shell.classList.remove("gateway-return-active");
+              isReturning = false;
+              awaitingReturn = false;
+            }, 660);
+          });
+        });
+      };
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          hiddenAt = Date.now();
+        } else {
+          const awayMs = hiddenAt ? Date.now() - hiddenAt : 0;
+          if (awaitingReturn || awayMs > 300) {
+            triggerSmoothReturn();
+          }
+        }
+      });
+
+      window.addEventListener("pagehide", () => {
+        hiddenAt = Date.now();
+      });
+
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted || awaitingReturn) {
+          triggerSmoothReturn();
+        }
+      });
+
+      window.addEventListener("focus", () => {
+        if (awaitingReturn && !document.hidden) {
+          triggerSmoothReturn();
+        }
+      });
+    }
+
+    function initScrollHeader() {
+      const updateScrollState = () => {
+        const header = document.getElementById("siteHeader");
+        if (!header) return;
+        header.classList.toggle("scrolled", window.scrollY > 24);
+      };
+      window.addEventListener("scroll", updateScrollState, { passive: true });
+      updateScrollState();
+    }
+
+    function initBackgroundCursorFX() {
+      const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!isFinePointer || prefersReducedMotion) return;
+
+      const aurora = document.getElementById("cursorAurora");
+      const halo = document.getElementById("cursorHalo");
+      const dot = document.getElementById("cursorDot");
+      const canvas = document.getElementById("bgCursorCanvas");
+      if (!aurora || !halo || !dot || !canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const resizeCanvas = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+
+      const mouse = { x: width / 2, y: height / 2, active: false, overSurface: false };
+      const smoothAurora = { x: width / 2, y: height / 2 };
+      const smoothHalo = { x: width / 2, y: height / 2 };
+
+      const particles = [];
+      const ripples = [];
+      const MAX_PARTICLES = 64;
+      const PALETTE = [
+        { r: 124, g: 58, b: 237 },  // Royal Violet
+        { r: 167, g: 139, b: 250 }, // Soft Lavender
+        { r: 245, g: 158, b: 11 },  // Warm Gold
+        { r: 251, g: 191, b: 36 },  // Bright Amber
+        { r: 255, g: 255, b: 255 }  // Pearl White
+      ];
+
+      let lastEmitX = 0;
+      let lastEmitY = 0;
+
+      const isForegroundSurface = (target) => {
+        if (!target || typeof target.closest !== "function") return false;
+        return Boolean(
+          target.closest(".app-card, .header-capsule, .footer-capsule, .mobile-bottom-nav, a, button")
+        );
+      };
+
+      const spawnParticle = (x, y, burst = false) => {
+        if (particles.length >= MAX_PARTICLES) particles.shift();
+        const color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const speed = burst ? (0.9 + Math.random() * 2.2) : (0.18 + Math.random() * 0.65);
+        particles.push({
+          x: x + (Math.random() - 0.5) * (burst ? 10 : 14),
+          y: y + (Math.random() - 0.5) * (burst ? 10 : 14),
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (burst ? 0.1 : 0.15),
+          size: burst ? (2.2 + Math.random() * 3.2) : (1.8 + Math.random() * 3.4),
+          alpha: burst ? 0.92 : 0.72,
+          decay: burst ? (0.018 + Math.random() * 0.012) : (0.013 + Math.random() * 0.01),
+          sparkle: Math.random() > 0.55,
+          rotation: Math.random() * Math.PI,
+          color
+        });
+      };
+
+      const spawnRipple = (x, y) => {
+        ripples.push({
+          x,
+          y,
+          radius: 8,
+          maxRadius: 96,
+          alpha: 0.55,
+          color: "124, 58, 237",
+          speed: 2.8
+        });
+        ripples.push({
+          x,
+          y,
+          radius: 2,
+          maxRadius: 68,
+          alpha: 0.62,
+          color: "245, 158, 11",
+          speed: 2.1
+        });
+        for (let i = 0; i < 10; i++) {
+          spawnParticle(x, y, true);
+        }
+      };
+
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.overSurface = isForegroundSurface(e.target);
+
+        if (!mouse.active) {
+          mouse.active = true;
+          smoothAurora.x = mouse.x;
+          smoothAurora.y = mouse.y;
+          smoothHalo.x = mouse.x;
+          smoothHalo.y = mouse.y;
+          aurora.classList.add("active");
+          halo.classList.add("active");
+          dot.classList.add("active");
+        }
+
+        aurora.classList.toggle("dimmed", mouse.overSurface);
+        halo.classList.toggle("dimmed", mouse.overSurface);
+        dot.classList.toggle("dimmed", mouse.overSurface);
+
+        // Emit subtle trail particles when gliding across open background
+        if (!mouse.overSurface) {
+          const dist = Math.hypot(mouse.x - lastEmitX, mouse.y - lastEmitY);
+          if (dist > 14) {
+            spawnParticle(mouse.x, mouse.y, false);
+            if (dist > 42) spawnParticle(mouse.x, mouse.y, false);
+            lastEmitX = mouse.x;
+            lastEmitY = mouse.y;
+          }
+        }
+      }, { passive: true });
+
+      window.addEventListener("mousedown", (e) => {
+        if (!mouse.active || isForegroundSurface(e.target)) return;
+        halo.classList.add("clicking");
+        spawnRipple(e.clientX, e.clientY);
+        setTimeout(() => halo.classList.remove("clicking"), 220);
+      }, { passive: true });
+
+      document.addEventListener("mouseleave", () => {
+        mouse.active = false;
+        aurora.classList.remove("active", "dimmed");
+        halo.classList.remove("active", "dimmed", "clicking");
+        dot.classList.remove("active", "dimmed");
+      });
+
+      // Bersihkan partikel lama saat tab disembunyikan agar tidak tersendat saat kembali
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          particles.length = 0;
+          ripples.length = 0;
+          ctx.clearRect(0, 0, width, height);
+        }
+      });
+
+      const drawSparkle = (p) => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        const r = p.size * 1.45;
+        ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${p.alpha})`;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.quadraticCurveTo(0, 0, 0, r);
+        ctx.quadraticCurveTo(0, 0, -r, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -r);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+
+      const animate = () => {
+        if (!document.hidden) {
+          // Smooth lerp tracking for Aurora Spotlight & Halo Ring
+          if (mouse.active) {
+            smoothAurora.x += (mouse.x - smoothAurora.x) * 0.10;
+            smoothAurora.y += (mouse.y - smoothAurora.y) * 0.10;
+            smoothHalo.x += (mouse.x - smoothHalo.x) * 0.22;
+            smoothHalo.y += (mouse.y - smoothHalo.y) * 0.22;
+
+            aurora.style.transform = `translate3d(${smoothAurora.x}px, ${smoothAurora.y}px, 0) translate(-50%, -50%)`;
+            halo.style.transform = `translate3d(${smoothHalo.x}px, ${smoothHalo.y}px, 0) translate(-50%, -50%)`;
+            dot.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0) translate(-50%, -50%)`;
+          }
+
+          ctx.clearRect(0, 0, width, height);
+
+          // Draw subtle constellation links between nearby particles
+          for (let i = 0; i < particles.length; i++) {
+            const p1 = particles[i];
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const dx = p1.x - p2.x;
+              const dy = p1.y - p2.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 78) {
+                const lineAlpha = (1 - dist / 78) * Math.min(p1.alpha, p2.alpha) * 0.28;
+                ctx.strokeStyle = `rgba(124, 58, 237, ${lineAlpha})`;
+                ctx.lineWidth = 0.85;
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+              }
+            }
+          }
+
+          // Update & draw particles / sparkles
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.985;
+            p.vy *= 0.985;
+            p.rotation += 0.03;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0.01) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            if (p.sparkle) {
+              drawSparkle(p);
+            } else {
+              const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.2);
+              grad.addColorStop(0, `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${p.alpha})`);
+              grad.addColorStop(1, `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, 0)`);
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size * 2.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Update & draw dual background click ripples
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const r = ripples[i];
+            r.radius += r.speed;
+            r.alpha *= 0.945;
+
+            if (r.radius >= r.maxRadius || r.alpha <= 0.015) {
+              ripples.splice(i, 1);
+              continue;
+            }
+
+            ctx.strokeStyle = `rgba(${r.color}, ${r.alpha})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        requestAnimationFrame(animate);
+      };
+
+      requestAnimationFrame(animate);
+    }
+
+    /* =====================================================================
+       8. BOOTSTRAP & SMOOTH PERCENTAGE LOADER
+    ===================================================================== */
+    function runPercentageLoader(readyPromise) {
+      const loader = document.getElementById("loading-screen");
+      const percentEl = document.getElementById("loaderPercent");
+      const barFillEl = document.getElementById("loaderBarFill");
+      const arcEl = document.getElementById("loaderProgressArc");
+      const statusEl = document.getElementById("loaderStatus");
+
+      if (!loader) return;
+
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 63;
+      const MIN_DURATION_MS = 1450;
+      const startTime = performance.now();
+
+      let isReady = false;
+      let displayed = 0;
+
+      readyPromise.finally(() => {
+        isReady = true;
+      });
+
+      const updateVisuals = (value) => {
+        const clamped = Math.min(100, Math.max(0, value));
+        const rounded = Math.round(clamped);
+
+        if (percentEl) percentEl.textContent = `${rounded}%`;
+        if (barFillEl) barFillEl.style.width = `${clamped.toFixed(1)}%`;
+        if (arcEl) {
+          arcEl.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - clamped / 100));
+        }
+
+        loader.setAttribute("aria-valuenow", String(rounded));
+        if (statusEl) {
+          if (rounded >= 100) {
+            statusEl.textContent = "Sistem Siap!";
+          } else if (rounded >= 70) {
+            statusEl.textContent = "Menghubungkan Layanan Digital...";
+          } else if (rounded >= 35) {
+            statusEl.textContent = "Menyiapkan Gerbang Aplikasi...";
+          } else {
+            statusEl.textContent = "Memuat Sistem, Mohon Tunggu...";
+          }
+        }
+      };
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const timeRatio = Math.min(1, elapsed / MIN_DURATION_MS);
+        const eased = 1 - Math.pow(1 - timeRatio, 3);
+        const target = isReady ? eased * 100 : Math.min(88, eased * 92);
+
+        displayed += (target - displayed) * 0.16;
+        if (isReady && timeRatio >= 1 && displayed > 99.3) {
+          displayed = 100;
+        }
+
+        updateVisuals(displayed);
+
+        if (displayed < 100) {
+          requestAnimationFrame(step);
+        } else {
+          setTimeout(() => {
+            loader.classList.add("fade-out");
+            document.body.classList.add("app-ready");
+            setTimeout(() => loader.remove(), 700);
+          }, 260);
+        }
+      };
+
+      updateVisuals(0);
+      requestAnimationFrame(step);
+    }
+
+    async function bootstrap() {
+      bindBackgroundImage(document.getElementById("bgImage"));
+      bindLogoImage(document.getElementById("loaderLogoImg"), LOADING_LOGO_IMAGE_SRC);
+      registerInlineServiceWorker();
+
+      const readyPromise = (async () => {
+        await initDataLayer();
+        renderApp();
+        initScrollHeader();
+        initSmoothReturnTransition();
+        initBackgroundCursorFX();
+      })();
+
+      runPercentageLoader(readyPromise);
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
